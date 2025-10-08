@@ -1,0 +1,67 @@
+AI FOR YOUTH TRANSITION THEME TEMPLATES
+=====================================
+
+This document lists all available slide templates in the AI For Youth Transition theme.
+Each template features the distinctive red border frame and pink accent from the Intel Transition slide.
+
+TEMPLATES:
+----------
+
+1. AIForYouthBeforeAfterSlideLayout.tsx
+   Visual before and after comparison with images and descriptions using transition theme
+
+2. AIForYouthCallToActionSlideLayout.tsx
+   Compelling call-to-action slide with prominent messaging using transition theme
+
+3. AIForYouthCircularDiagramSlideLayout.tsx
+   Display interconnected concepts in a circular diagram layout using transition theme
+
+4. AIForYouthClosingSlideLayout.tsx
+   Professional closing slide with call-to-action and contact information using transition theme
+
+5. AIForYouthFeatureHighlightSlideLayout.tsx
+   Showcase key features with icon, title, description, and supporting image using transition theme
+
+6. AIForYouthImageShowcaseSlideLayout.tsx
+   Showcase multiple images with titles in a grid layout using transition theme
+
+7. AIForYouthIntroSlideLayout.tsx
+   Professional introduction slide with transition theme, featuring title, description, and presenter information
+
+8. AIForYouthKeyPointsSlideLayout.tsx
+   Display key points or benefits in a clean bulleted format with transition theme
+
+9. AIForYouthMetricsSlideLayout.tsx
+   Showcase important metrics and statistics with transition theme
+
+10. AIForYouthPricingComparisonSlideLayout.tsx
+    Compare different pricing tiers or product plans side by side using transition theme
+
+11. AIForYouthProcessStepsSlideLayout.tsx
+    Display a process or workflow with sequential steps and icons using transition theme
+
+12. AIForYouthQuoteTestimonialSlideLayout.tsx
+    Feature an impactful quote or testimonial with attribution using transition theme
+
+13. AIForYouthSplitImageBulletsSlideLayout.tsx
+    Split layout with large image on one side and bullet points on the other using transition theme
+
+14. AIForYouthTimelineRoadmapSlideLayout.tsx
+    Display timeline or roadmap with milestones in a horizontal flow using transition theme
+
+15. AIForYouthTitleDescriptionSlideLayout.tsx
+    Clean slide with title and description text in transition theme
+
+16. AIForYouthTransitionSlideLayout.tsx
+    A divider slide with red border frame used for transitions, bridging sections, or linking topics in AI For Youth presentations
+
+17. AIForYouthTwoColumnComparisonSlideLayout.tsx
+    Compare two concepts, products, or approaches side by side with transition theme
+
+USAGE NOTES:
+------------
+- All templates use the signature red border frame (48px wide) with pink accent square
+- Intel logo is positioned in the bottom right strip for branding consistency
+- Templates use the Inter font family via Google Fonts
+- Each template maintains the same data schema as the original Intel templates
+- Templates are designed for the AI For Youth initiative with appropriate content

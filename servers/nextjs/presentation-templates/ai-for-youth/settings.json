@@ -1,0 +1,39 @@
+{
+  "theme": "ai-for-youth",
+  "description": "AI For Youth presentation template with professional red branding for educational content focused on youth empowerment through artificial intelligence",
+  "ordered": true,
+  "default": true,
+  "requireOutro": true,
+  "branding": {
+    "primaryColor": "#C81326",
+    "secondaryColor": "#FF5662",
+    "fontFamily": "Inter, sans-serif"
+  },
+  "requirements": {
+    "tone": "professional, educational, inspiring, youth-focused",
+    "language": "clear and accessible for students aged 13-18",
+    "mandatorySlides": {
+      "intro": "01_AIForYouthIntroSlideLayout",
+      "outro": "19_AIForYouthClosingSlideLayout"
+    },
+    "slideFlow": [
+      "Always start with the Intro slide (01_AIForYouthIntroSlideLayout)",
+      "Use Activity slides (03_) for interactive elements",
+      "Use Transition slides (18_) to separate major sections",
+      "Always end with the Closing/Outro slide (19_AIForYouthClosingSlideLayout)"
+    ],
+    "contentGuidelines": [
+      "Focus on youth empowerment and AI education",
+      "Use real-world examples relevant to students",
+      "Include interactive and engaging elements",
+      "Maintain professional yet approachable tone",
+      "Emphasize hands-on learning and practical applications"
+    ],
+    "visualGuidelines": [
+      "Use red color scheme (#C81326 primary, #FF5662 secondary)",
+      "Include diverse and inclusive imagery",
+      "Maintain clean, modern design aesthetic",
+      "Ensure text is readable and not overlapping images"
+    ]
+  }
+}
