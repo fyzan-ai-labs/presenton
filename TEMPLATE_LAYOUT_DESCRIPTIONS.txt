@@ -1,0 +1,377 @@
+================================================================================
+PRESENTATION TEMPLATE LAYOUT DESCRIPTIONS
+================================================================================
+Compiled on: October 13, 2025
+Purpose: Reference guide for all slide layout descriptions across templates
+Total Templates: 7 (Swift, General, Modern, AI For Youth, AI For Youth Content, Standard, Intel Theme)
+Total Layouts: 100+
+================================================================================
+
+================================================================================
+TEMPLATE 1: SWIFT
+================================================================================
+Theme: Swift layouts for presentations
+Ordered: false
+Default: false
+
+File: BulletsWithIconsTitleDescription.tsx
+Description: Bullet with icons with title and description and title and description for whole
+
+File: IconBulletListDescription.tsx
+Description: Bullet list with title, description, and icon
+
+File: ImageListDescription.tsx
+Description: List of Images with subtitle and description with one description for the entire page
+
+File: IntroSlideLayout.tsx
+Description: Intro slide with header, title, subtitle, body, image. If used for last slide, then intro card should be disabled.
+
+File: MetricsNumbers.tsx
+Description: Swift: Our Impact in Numbers with three stacked metric cards
+
+File: SimpleBulletPointsLayout.tsx
+Description: Bullet Points with title and description
+
+File: TableOfContents.tsx
+Description: Swift: Table of contents with up to 10 items (title + description)
+
+File: TableorChart.tsx
+Description: Swift: Generic data table with option to render a chart (bar, horizontalBar, line, pie)
+
+File: Timeline.tsx
+Description: Timeline of cards with title, subtitle banner
+
+
+================================================================================
+TEMPLATE 2: GENERAL
+================================================================================
+Theme: General presentation layouts
+Ordered: false
+
+File: BasicInfoSlideLayout.tsx
+Description: A clean slide layout with title, description text, and a supporting image.
+
+File: BulletIconsOnlySlideLayout.tsx
+Description: A slide layout with title, grid of bullet points (title and description) with icons, and a supporting image.
+
+File: BulletWithIconsSlideLayout.tsx
+Description: A bullets style slide with main content, supporting image, and bullet points with icons and descriptions.
+
+File: ChartWithBulletsSlideLayout.tsx
+Description: A slide layout with title, description, chart on the left and colored bullet boxes with icons on the right. Only choose this if data is available.
+
+File: IntroSlideLayout.tsx
+Description: A clean slide layout with title, description text, presenter info, and a supporting image.
+
+File: MetricsSlideLayout.tsx
+Description: A slide layout for showcasing key business metrics with large numbers and descriptive text boxes. This should only be used with metrics and numbers.
+
+File: MetricsWithImageSlideLayout.tsx
+Description: A slide layout with supporting image on the left and title, description, and metrics grid on the right. Can be used alternatively with MetricSlide.
+
+File: NumberedBulletsSlideLayout.tsx
+Description: A slide layout with large title, supporting image, and numbered bullet points with descriptions.
+
+File: QuoteSlideLayout.tsx
+Description: A slide layout with a heading, inspirational quote, and background image with overlay for text visibility.
+
+File: TableInfoSlideLayout.tsx
+Description: A slide layout with a title at the top, structured table in the middle, and descriptive text at the bottom.
+
+File: TableOfContentsSlideLayout.tsx
+Description: A professional table of contents layout with numbered sections, and page references. This should be right after introduction slide if ever used.
+
+File: TeamSlideLayout.tsx
+Description: A slide layout showcasing team members with photos, names, positions, and descriptions alongside company information.
+
+
+================================================================================
+TEMPLATE 3: MODERN
+================================================================================
+Theme: Modern pitch deck layouts
+Ordered: false
+
+File: 1IntroSlideLayout.tsx
+Description: A visually appealing introduction slide for a pitch deck, featuring a large title, company name, date, and contact information with a modern design. This Slide is always the first slide in a pitch deck, setting the tone for the presentation with a clean and professional look.
+
+File: 2AboutCompanySlideLayout.tsx
+Description: A slide layout providing an overview of the company, its background, and key information.
+
+File: 3ProblemSlideLayout.tsx
+Description: A slide layout designed to present a clear problem statement, including categories of problems, company information, and an optional image.
+
+File: 4SolutionSlideLayout.tsx
+Description: A slide layout designed to present a solution to previously identified problems, showcasing key aspects of the solution with sections and icons.
+
+File: 5ProductOverviewSlideLayout.tsx
+Description: A slide layout designed to showcase a company's products or services, highlighting their features and benefits in a structured format.
+
+File: 6MarketSizeSlideLayout.tsx
+Description: A professional slide layout designed to present market size statistics, including TAM, SAM, and SOM, with a world map and key metrics.
+
+File: 7MarketValidationSlideLayout.tsx
+Description: A slide layout designed to present market validation data, including flexible market validation metrics, comparisons, and an optional decorative image.
+
+File: 8CompanyTractionSlideLayout.tsx
+Description: A slide layout designed to present company traction data, including growth statistics over the years, a chart visualization, and key metrics in a visually appealing format.
+
+File: 9BusinessModelSlideLayout.tsx
+Description: A business model presentation slide displaying CAC metrics and monetization strategy.
+
+File: z10TeamSlideLayout.tsx
+Description: A clean modern team slide showcasing team members with professional profiles and blue-white design.
+
+File: z11ThankYouSlideLayout.tsx
+Description: A simple, plain thank you slide for closing presentations. This is always the last slide in a presentation, providing a clean and professional closing message with company contact information.
+
+
+================================================================================
+TEMPLATE 4: AI FOR YOUTH
+================================================================================
+Theme: AI For Youth presentation template with professional red branding
+Ordered: false
+Default: true
+
+<-------------------------------1.Module Intro----------------------------------->
+File: 01_1_AIForYouthIntroSlideLayout.tsx --> 01_01_module_intro_slide.tsx
+Description: A slide with full background image, AI for Youth branding logo, and editable module name text overlay. This is always the first slide in an AI For Youth module presentation, establishing the module identity and branding. Use for: Module opening, first slide only.
+
+File: 01_2_AIForYouthLegalDisclaimerSlideLayout.tsx --> 01_02_legal_disclaimer_slide.tsx
+Description: A slide with full background image and static legal disclaimer text overlay in white text. This is always the second slide after the intro, displaying standard legal and copyright information. Use for: Legal compliance, second slide only, mandatory disclaimer content.
+
+<-------------------------------2.Module Recap----------------------------------->
+File: 02_1_AIForYouthRecapTitleSlideLayout.tsx --> 02_01_recap_title_slide.tsx
+Description: A slide with full background image and recap title text overlay. This slide comes after the legal disclaimer to introduce the recap section with a heading. Use for: Recap section header, introducing review of previous module content, third slide position.
+
+File: 02_2_AIForYouthRecapContentSlideLayout.tsx --> 02_02_recap_content_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and bullet points for recap content. This slide follows the recap title slide to display key points from previous modules. Use for: Reviewing previous learning, summarizing past content, bullet-point recaps.
+
+<-------------------------------3.Module Sections----------------------------------->
+File: 01_AIForYouthContentModuleSectionsSlideLayout.tsx --> 03_01_module_sections_slide.tsx
+Description: A slide with pink gradient background, module title, and white content boxes listing all sections with section numbers and titles. This is the module overview and table of contents slide that comes after recap content. Use for: Module agenda, table of contents, section overview, navigation setup, introducing all topics to be covered.
+
+<-------------------------------4.Section Layout----------------------------------->
+File: 02_AIForYouthContentSectionIntroSlideLayout.tsx --> 03_02_section_intro_slide.tsx
+Description: A slide with full background image of girl with laptop, section list overlay highlighting the current section among all module sections. This is a section transition slide that marks the beginning of each new major section. Use for: Section breaks, topic transitions, navigation between major content areas, signaling new section start.
+
+File: 04_AIForYouthTitleDescriptionSlideLayout.tsx --> 03_03_section_description_slide.tsx
+Description: A slide with transition theme background, large section title at top, and descriptive paragraph text below. This slide comes after section intro to provide an introduction and overview of the current section. Use for: Section introductions, section overviews, explaining section purpose and scope.
+
+File: 03_AIForYouthContentSectionIntroSlideLayout.tsx --> 03_04_subsection_intro_slide.tsx
+Description: A slide with transition theme background, subsection title, and descriptive text. This slide comes after section description to introduce individual subsections within a section. Use for: Subsection introductions, breaking down sections into smaller topics, subsection overviews.
+
+<----------------------5.Section Content Slides---------------------->
+File: 05_AIForYouthKeyPointsSlideLayout.tsx --> 04_01_key_points_slide.tsx
+Description: A slide with transition theme background, section heading at top, subsection heading, and bullet points with icons for key points. This is a section content slide for presenting main ideas in bulleted format. Use for: Key points, benefits, main ideas, summarizing concepts, listing important information.
+
+File: 04_AIForYouthContentVideoSlideLayout.tsx --> 04_02_video_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, video thumbnail with play button, video title, and video summary text. This is a section content slide for embedding reference videos. Use for: Video content, multimedia references, YouTube videos, visual learning materials, demonstrations.
+
+File: 06_AIForYouthBeforeAfterSlideLayout.tsx --> 04_03_before_after_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and two-column layout showing before and after images with descriptions. This is a section content slide for visual comparisons. Use for: Before/after comparisons, showing transformations, demonstrating change, visual contrasts, improvement showcases.
+
+File: 07_AIForYouthFeatureHighlightSlideLayout.tsx --> 04_04_feature_highlight_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, feature icon, feature title, descriptive text, and supporting image. This is a section content slide for showcasing specific features. Use for: Feature highlights, product capabilities, key functionalities, detailed feature explanations.
+
+File: 08_AIForYouthImageShowcaseSlideLayout.tsx --> 04_05_image_showcase_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and grid layout displaying multiple images with individual titles. This is a section content slide for presenting multiple visual examples. Use for: Image galleries, multiple examples, visual collections, showcasing variety, portfolio displays.
+
+File: 09_AIForYouthSplitImageBulletsSlideLayout.tsx --> 04_06_split_image_bullets_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, split layout with large image on one side and bullet points with icons on the other side. This is a section content slide combining visual and text content. Use for: Explained concepts with visuals, illustrated lists, visual explanations, balanced image-text content.
+
+File: 10_AIForYouthTwoColumnComparisonSlideLayout.tsx --> 04_07_two_column_comparison_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and two-column layout comparing two concepts side by side with titles, descriptions, and optional images. This is a section content slide for comparisons. Use for: Comparing options, contrasting approaches, versus comparisons, pros/cons, alternative solutions.
+
+File: 11_AIForYouthCircularDiagramSlideLayout.tsx --> 04_08_circular_diagram_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and circular diagram with interconnected nodes showing relationships between concepts. This is a section content slide for showing cyclical or interconnected ideas. Use for: Interconnected concepts, cycles, circular processes, relationship diagrams, connected ideas.
+
+File: 12_AIForYouthProcessStepsSlideLayout.tsx --> 04_09_process_steps_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and sequential numbered steps with icons and descriptions in a horizontal or vertical flow. This is a section content slide for step-by-step processes. Use for: Workflows, processes, sequential steps, how-to guides, procedures, instructions.
+
+File: 13_AIForYouthTimelineRoadmapSlideLayout.tsx --> 04_10_timeline_roadmap_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and horizontal timeline with milestones, dates, and descriptions. This is a section content slide for chronological information. Use for: Timelines, roadmaps, project schedules, historical events, milestones, chronological progressions.
+
+File: 14_AIForYouthMetricsSlideLayout.tsx --> 04_11_metrics_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and grid of metric cards displaying large numbers with labels and descriptions. This is a section content slide for quantitative data. Use for: Statistics, metrics, KPIs, numbers, data highlights, quantitative results, performance indicators.
+
+File: 15_AIForYouthQuoteTestimonialSlideLayout.tsx --> 04_12_quote_testimonial_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, large quote text with quotation marks, and attribution with author name and title. This is a section content slide for impactful quotes. Use for: Testimonials, quotes, expert opinions, social proof, inspirational messages, endorsements.
+
+File: 16_AIForYouthPricingComparisonSlideLayout.tsx --> 04_13_pricing_comparison_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, and multi-column layout comparing pricing tiers with features, prices, and call-to-action buttons. This is a section content slide for pricing information. Use for: Pricing plans, product tiers, package comparisons, subscription options, cost breakdowns.
+
+File: 17_AIForYouthCallToActionSlideLayout.tsx --> 04_14_call_to_action_slide.tsx
+Description: A slide with transition theme background, section heading, subsection heading, prominent call-to-action message, and action button or next steps. This is a section content slide for driving action. Use for: Call-to-action, next steps, encouraging engagement, prompting action, conversion slides.
+
+File: 18_AIForYouthTransitionSlideLayout.tsx --> 04_15_transition_slide.tsx
+Description: A slide with red border frame and minimal text, serving as a visual divider between major content areas. This is a transition slide for creating breaks in content flow. Use for: Section dividers, topic transitions, visual breaks, bridging content, pacing presentations.
+
+<----------------------6.Activity Slides----------------------->
+File: 03_AIForYouthActivitySlideLayout.tsx --> 05_01_activity_slide.tsx
+Description: A slide with activity theme background, activity title, activity instructions, activity details, and interactive elements. This slide comes after a section completes to engage learners with hands-on exercises. Use for: Interactive activities, exercises, practice tasks, hands-on learning, student engagement, post-section activities.
+
+
+<----------------------7.Module Closing Slides--------------------->
+File: 19_AIForYouthClosingSlideLayout.tsx --> 06_01_module_closing_slide.tsx
+Description: A slide displaying only the full outro background image with no text overlay. This is always the last slide in an AI For Youth module presentation, providing a clean closing. Use for: Module ending, final slide only, presentation closure.
+
+
+================================================================================
+TEMPLATE 5: AI FOR YOUTH CONTENT
+================================================================================
+Theme: AI For Youth presentation template for educational content
+Ordered: false
+Default: false
+
+File: 01_AIForYouthContentModuleSectionsSlideLayout.tsx
+Description: Module overview and table of contents slide. Opening slide that introduces all sections/topics covered in this module. Shows section list with pink gradient background and white content boxes. Best for: First slide, module introduction, agenda setting.
+
+File: 02_AIForYouthContentSectionIntroSlideLayout.tsx
+Description: Section transition and navigation slide with student studying background. Marks the beginning of a new major section by highlighting the current section among all module sections. Shows girl with laptop image as full background. Best for: Section breaks, topic transitions, navigation between major content areas.
+
+File: 03_AIForYouthContentTextSlideLayout.tsx
+Description: Text-focused content slide with hierarchical structure. Presents section title, subsection heading, and bullet points for detailed explanations. Clean white background with red accent borders (right and bottom). Best for: Concept explanations, detailed information, lists, key points, text-heavy content, definitions, instructions.
+
+File: 04_AIForYouthContentVideoSlideLayout.tsx
+Description: Multimedia content slide with video integration. Split layout: left side shows video summary bullet points, right side displays video thumbnail with title and citation. White background with red accent borders. Best for: Video references, multimedia content, educational videos, external resources, visual learning materials, YouTube content.
+
+File: 05_AIForYouthContentTextImageSlideLayout.tsx
+Description: Balanced text and visual content slide. Split layout: left side presents bullet points with section/subsection titles, right side shows supporting image with citation. White background with red accent borders. Best for: Visual explanations, diagrams, illustrated concepts, examples with imagery, processes with visuals, comparisons, demonstrations.
+
+
+================================================================================
+TEMPLATE 6: STANDARD
+================================================================================
+Theme: Standard presentation layouts
+Ordered: false
+
+File: ChartLeftTextRightLayout.tsx
+Description: A slide with header label, a left-side inline bar chart, and right-side title with paragraph.
+
+File: ContactLayout.tsx
+Description: A slide with a top bar, left media with overlay and bottom bar, and right content with header and text blocks. This should only be used for contact information.
+
+File: HeadingBulletImageDescriptionLayout.tsx
+Description: A slide with a left strip, top label with rule, right header, right description, floating small image, and a centered card with ...cards.
+
+File: IconBulletDescriptionLayout.tsx
+Description: A slide with a small header label and number, a left card of ...cards with round symbols and titles with descriptions, a large heading with supporting text, and a decorative image on a mid-page band
+
+File: IconImageDescriptionLayout.tsx
+Description: A slide with a top bar, centered title, placeholder icon area, and a colored card with circular icon, heading, and paragraph
+
+File: ImageListWithDescriptionLayout.tsx
+Description: A slide with a top utility bar, centered title, and a grid of cards with names, roles, and background images.
+
+File: IntroSlideLayout.tsx
+Description: A slide with a header row containing label, separator, and counter, followed by a two-column layout with a media area and stacked text blocks. If used as the endig slide then it shoudn't have the intro card.
+
+File: MetricsDescriptionLayout.tsx
+Description: A slide with a top utility row, a header, a tagline, and a grid of cards each with a number block and text
+
+File: NumberedBulletSingleImageLayout.tsx
+Description: A slide with a top bar, left column with numbered bullets, middle image panel, and right stacked heading with paragraph
+
+File: TableOfContentsLayout.tsx
+Description: Header with brand marker, title, optional description, and a two-column table of contents list
+
+File: VisualMetricsSlideLayout.tsx
+Description: A slide with a header bar, numeric marker, title, description, and grid of cards with headings, circular metrics, and texts
+
+
+================================================================================
+TEMPLATE 7: INTEL THEME
+================================================================================
+Theme: Intel corporate presentation template
+Ordered: false
+
+File: IntelBeforeAfterSlideLayout.tsx
+Description: Visual before and after comparison with images and descriptions
+
+File: IntelCallToActionSlideLayout.tsx
+Description: Compelling call-to-action slide with prominent messaging
+
+File: IntelCircularDiagramSlideLayout.tsx
+Description: Display interconnected concepts in a circular diagram layout
+
+File: IntelClosingSlideLayout.tsx
+Description: Professional closing slide with call-to-action and contact information
+
+File: IntelFeatureHighlightSlideLayout.tsx
+Description: Showcase key features with icon, title, description, and supporting image
+
+File: IntelImageShowcaseSlideLayout.tsx
+Description: Showcase multiple images with titles in a grid layout
+
+File: IntelIntroSlideLayout.tsx
+Description: Professional introduction slide with Intel blue theme, featuring title, description, and presenter information
+
+File: IntelKeyPointsSlideLayout.tsx
+Description: Display key points or benefits in a clean bulleted format with Intel branding
+
+File: IntelMetricsSlideLayout.tsx
+Description: Showcase important metrics and statistics with Intel branding
+
+File: IntelPricingComparisonSlideLayout.tsx
+Description: Compare different pricing tiers or product plans side by side
+
+File: IntelProcessStepsSlideLayout.tsx
+Description: Display a process or workflow with sequential steps and icons
+
+File: IntelQuoteTestimonialSlideLayout.tsx
+Description: Feature an impactful quote or testimonial with attribution
+
+File: IntelSplitImageBulletsSlideLayout.tsx
+Description: Split layout with large image on one side and bullet points on the other
+
+File: IntelTimelineRoadmapSlideLayout.tsx
+Description: Display timeline or roadmap with milestones in a horizontal flow
+
+File: IntelTitleDescriptionSlideLayout.tsx
+Description: Clean slide with title and description text in Intel theme
+
+File: IntelTwoColumnComparisonSlideLayout.tsx
+Description: Compare two concepts, products, or approaches side by side
+
+
+================================================================================
+KEY INSIGHTS FROM DESCRIPTION ANALYSIS
+================================================================================
+
+1. ORDERING PATTERNS (for ordered: false templates):
+   - Use keywords like "Intro", "first slide", "always the first"
+   - Use "Table of Contents", "right after introduction"
+   - Use "closing", "last slide", "always the last"
+   - Use "transition", "section breaks" for middle dividers
+
+2. BEST PRACTICES FOR DESCRIPTIONS:
+   - Start with slide type/purpose
+   - Describe visual layout (split, grid, etc.)
+   - Include specific use cases with "Best for:" or "Use when:"
+   - Mention key visual elements (background, borders, colors)
+   - Be specific about content type (metrics, quotes, comparisons)
+
+3. CONTENT-DRIVEN KEYWORDS:
+   - "metrics", "numbers", "statistics" → AI uses for data slides
+   - "quote", "testimonial" → AI uses for social proof
+   - "comparison", "before/after" → AI uses for contrasts
+   - "process", "steps", "timeline" → AI uses for sequential content
+   - "features", "benefits", "key points" → AI uses for highlights
+
+4. VISUAL LAYOUT KEYWORDS:
+   - "split layout" → Two-column designs
+   - "grid layout" → Multiple items arrangement
+   - "circular diagram" → Interconnected concepts
+   - "full background" → Image-heavy slides
+   - "clean", "professional" → Minimal text slides
+
+5. TEMPLATE-SPECIFIC PATTERNS:
+   - Swift: Prefixes with "Swift:" for clarity
+   - Modern: Uses numbered files (1, 2, 3...) for natural ordering
+   - AI For Youth: Uses "transition theme" consistently
+   - Intel: Uses "Intel branding" consistently
+   - General: Most generic, flexible descriptions
+
+================================================================================
+END OF DOCUMENT
+================================================================================

@@ -29,6 +29,32 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
+const intelOneText = localFont({
+  src: [
+    {
+      path: "./fonts/IntelOneText-Light.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/IntelOneText-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/IntelOneText-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/IntelOneText-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    }
+  ],
+  variable: "--font-intel-text",
+});
+
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://presenton.ai"),
@@ -83,7 +109,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${roboto.variable} ${instrument_sans.variable} antialiased`}
+        className={`${inter.variable} ${roboto.variable} ${instrument_sans.variable} ${intelOneText.variable} antialiased`}
       >
         <Providers>
           <MixpanelInitializer>

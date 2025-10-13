@@ -85,6 +85,8 @@ const config: Config = {
         instrument_sans: ["var(--font-instrument-sans)"],
         inter: ["var(--font-inter)"],
         roboto: ["var(--font-roboto)"],
+        "intel-display": ["var(--font-intel-display)"],
+        "intel-text": ["var(--font-intel-text)"],
       },
     },
   },
