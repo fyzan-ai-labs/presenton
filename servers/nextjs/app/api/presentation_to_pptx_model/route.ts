@@ -134,9 +134,11 @@ async function postProcessSlidesAttributes(
     for (const element of slideAttributes.elements) {
       if (element.should_screenshot) {
         const screenshotPath = await screenshotElement(element, screenshotsDir);
-        element.imageSrc = screenshotPath;
-        element.should_screenshot = false;
-        element.objectFit = "cover";
+        if (screenshotPath) {
+          element.imageSrc = screenshotPath;
+          element.should_screenshot = false;
+          element.objectFit = "cover";
+        }
         element.element = undefined;
       }
     }
