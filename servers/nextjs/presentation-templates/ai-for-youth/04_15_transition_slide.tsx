@@ -1,6 +1,7 @@
 import React from 'react';
-import * as z from 'zod';
+import * as z from "zod";
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-transition-slide';
 export const layoutName = 'AI For Youth Transition Slide';
@@ -22,8 +23,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent: React.FC<{ data: Partial<SchemaType> }> = ({ data }) => {
   return (
     <>
+      <IntelFonts />
       <div 
-        className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+        className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
       >
         {/* Red Border Frame - 48px on all sides */}
         <div className="absolute top-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -42,7 +44,7 @@ const SlideComponent: React.FC<{ data: Partial<SchemaType> }> = ({ data }) => {
             
             {/* Transition Text */}
             <h1 
-              className="text-4xl lg:text-5xl font-normal leading-tight"
+              className="font-intel-light text-5xl font-bold leading-tight"
               style={{ color: '#C81326' }}
             >
               {data.transitionText || 'Next Section: AI Applications in Education'}

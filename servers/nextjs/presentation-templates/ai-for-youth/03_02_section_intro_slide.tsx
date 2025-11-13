@@ -1,19 +1,20 @@
 import React from 'react';
 import * as z from "zod";
 import introBg from './branding/intro-slide-bg.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-content-section-intro-slide';
 export const layoutName = 'AI For Youth Content Section Introduction';
 export const layoutDescription = 'Section transition and navigation slide with student studying background. Marks the beginning of a new major section by highlighting the current section among all module sections. Shows girl with laptop image as full background. Best for: Section breaks, topic transitions, navigation between major content areas.';
 
 export const Schema = z.object({
-    currentSectionTitle: z.string().min(5).max(100).default("Enter Section Title").meta({
+    currentSectionTitle: z.string().min(5).max(100).default("Convolutional Neural Networks").meta({
         description: "Title of the current section being introduced",
     }),
     sections: z.array(z.string().min(5).max(150)).min(1).max(6).default([
-        '1. First Section',
-        '2. Second Section', 
-        '3. Third Section'
+        '1. Introduction to Neural Networks',
+        '2. Convolutional Neural Networks (CNNs)', 
+        '3. Recurrent Neural Networks (RNNs)'
     ]).meta({
         description: "List of all sections in the module",
     }),
@@ -29,8 +30,9 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden"
             >
                 {/* Intro Slide Background */}
                 <img 
@@ -44,8 +46,8 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                     <div className="w-[35%] flex flex-col space-y-6">
                         {/* Section Title */}
                         <div>
-                            <h1 className="text-4xl font-light text-white font-intel-text">
-                                {data?.currentSectionTitle || "Enter Section Title"}
+                            <h1 className="font-intel-light text-5xl font-bold text-white">
+                                {data?.currentSectionTitle || "Convolutional Neural Networks"}
                             </h1>
                         </div>
 
@@ -62,7 +64,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                                     : 'bg-white/20 text-white/70 font-normal'
                                             }`}
                                         >
-                                            <p className="text-sm leading-tight font-intel-text">
+                                            <p className="font-intel-regular text-base leading-tight">
                                                 {section}
                                             </p>
                                         </div>

@@ -85,6 +85,11 @@ function convertElementToPptxShape(
   }
 
   if (element.tagName === 'img' || (element.className && typeof element.className === 'string' && element.className.includes('image')) || element.imageSrc) {
+    // Skip if imageSrc is empty or invalid
+    if (!element.imageSrc || element.imageSrc.trim() === '') {
+      console.warn('Skipping picture box with invalid imageSrc');
+      return null;
+    }
     return convertToPictureBox(element);
   }
 
@@ -217,9 +222,12 @@ function convertToPictureBox(element: ElementAttributes): PptxPictureBoxModel {
     fit: element.objectFit ? (element.objectFit as PptxObjectFitEnum) : PptxObjectFitEnum.CONTAIN
   };
 
+  // Ensure imageSrc is valid (already validated in convertElementToPptxShape)
+  const imageSrc = element.imageSrc?.trim() || '';
+
   const picture: PptxPictureModel = {
-    is_network: element.imageSrc ? element.imageSrc.startsWith('http') : false,
-    path: element.imageSrc || ''
+    is_network: imageSrc.startsWith('http'),
+    path: imageSrc
   };
 
   return {

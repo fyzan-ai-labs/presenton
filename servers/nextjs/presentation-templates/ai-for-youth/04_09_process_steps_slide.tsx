@@ -2,13 +2,14 @@ import React from 'react';
 import * as z from "zod";
 import { IconSchema } from '@/presentation-templates/defaultSchemes';
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-process-steps-slide';
 export const layoutName = 'AI For Youth Process Steps';
 export const layoutDescription = 'A slide with transition theme background, section heading, subsection heading, and sequential numbered steps with icons and descriptions in a horizontal or vertical flow. This is a section content slide for step-by-step processes. Use for: Workflows, processes, sequential steps, how-to guides, procedures, instructions.';
 
 export const Schema = z.object({
-    title: z.string().min(3).max(50).default('AI Learning Journey').meta({
+    title: z.string().min(3).max(50).default('Deep Learning Workflow').meta({
         description: "Main title of the slide",
     }),
     steps: z.array(z.object({
@@ -25,42 +26,42 @@ export const Schema = z.object({
         {
             icon: {
                 __icon_url__: '/static/icons/placeholder.png',
-                __icon_query__: 'registration enrollment'
+                __icon_query__: 'data collection dataset'
             },
-            title: 'Registration',
-            description: 'Schools enroll in the AI For Youth program'
+            title: 'Data Collection',
+            description: 'Gather and prepare large datasets for training'
         },
         {
             icon: {
                 __icon_url__: '/static/icons/placeholder.png',
-                __icon_query__: 'curriculum setup'
+                __icon_query__: 'neural network architecture'
             },
-            title: 'Curriculum Setup',
-            description: 'AI learning materials are customized for your school'
+            title: 'Model Design',
+            description: 'Design neural network architecture and layers'
         },
         {
             icon: {
                 __icon_url__: '/static/icons/placeholder.png',
-                __icon_query__: 'training workshops'
+                __icon_query__: 'training optimization'
             },
             title: 'Training',
-            description: 'Students and teachers participate in AI workshops'
+            description: 'Train model using backpropagation and optimization'
         },
         {
             icon: {
                 __icon_url__: '/static/icons/placeholder.png',
-                __icon_query__: 'project development'
+                __icon_query__: 'validation testing'
             },
-            title: 'Project Development',
-            description: 'Students work on real-world AI projects'
+            title: 'Validation',
+            description: 'Evaluate model performance on test data'
         },
         {
             icon: {
                 __icon_url__: '/static/icons/placeholder.png',
-                __icon_query__: 'showcase competition'
+                __icon_query__: 'deployment production'
             },
-            title: 'Showcase',
-            description: 'Projects are presented at regional competitions'
+            title: 'Deployment',
+            description: 'Deploy model to production for real-world use'
         }
     ]).meta({
         description: "List of process steps",
@@ -72,8 +73,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -83,8 +85,8 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                 <div className="relative z-10 h-full flex flex-col p-12 lg:p-16">
                     {/* Header */}
                     <div className="mb-10">
-                        <h1 className="text-5xl font-bold text-[#C81326] leading-tight">
-                            {data?.title || 'AI Learning Journey'}
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326] leading-tight">
+                            {data?.title || 'Deep Learning Workflow'}
                         </h1>
                         <div className="w-24 h-1 bg-[#FF5662] mt-4"></div>
                     </div>
@@ -120,10 +122,10 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                         </div>
 
                                         {/* Content */}
-                                        <h3 className="text-lg font-bold text-[#C81326] mb-2">
+                                        <h3 className="font-intel-light text-lg font-semibold text-[#C81326] mb-2">
                                             {step.title}
                                         </h3>
-                                        <p className="text-sm text-gray-600 leading-relaxed">
+                                        <p className="font-intel-regular text-base text-gray-600 leading-relaxed">
                                             {step.description}
                                         </p>
                                     </div>

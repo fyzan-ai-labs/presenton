@@ -2,6 +2,7 @@ import React from 'react';
 import * as z from "zod";
 import { ImageSchema } from '@/presentation-templates/defaultSchemes';
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-split-image-bullets-slide';
 export const layoutName = 'AI For Youth Split Image & Bullets';
@@ -33,8 +34,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -48,7 +50,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                         </div>
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
-                        <h1 className="text-4xl font-bold text-[#C81326] mb-6">{data?.title || 'AI Learning Benefits'}</h1>
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326] mb-6">{data?.title || 'AI Learning Benefits'}</h1>
                         <div className="w-20 h-1 bg-[#FF5662] mb-8"></div>
                         <ul className="space-y-4">
                             {data?.bullets && data.bullets.map((bullet, index) => (
@@ -56,7 +58,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                     <div className="flex-shrink-0 w-6 h-6 bg-[#C81326] rounded-full flex items-center justify-center mt-1">
                                         <span className="text-white text-xs font-bold">✓</span>
                                     </div>
-                                    <span className="text-base text-gray-700 leading-relaxed">{bullet}</span>
+                                    <span className="font-intel-regular text-base text-gray-700 leading-relaxed">{bullet}</span>
                                 </li>
                             ))}
                         </ul>

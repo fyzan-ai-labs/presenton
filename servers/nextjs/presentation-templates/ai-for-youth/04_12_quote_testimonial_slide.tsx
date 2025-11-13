@@ -1,6 +1,7 @@
 import React from 'react';
 import * as z from "zod";
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-quote-testimonial-slide';
 export const layoutName = 'AI For Youth Quote/Testimonial';
@@ -32,8 +33,9 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
 
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-gradient-to-br from-red-50 to-pink-50 relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-gradient-to-br from-red-50 to-pink-50 relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -54,7 +56,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
 
                     {/* Quote */}
                     <div className="max-w-4xl text-center mb-10">
-                        <p className="text-3xl lg:text-4xl font-semibold text-gray-800 leading-relaxed italic">
+                        <p className="font-intel-light text-5xl font-bold text-gray-800 leading-relaxed italic">
                             "{data?.quote || 'The AI For Youth program has transformed how our students approach technology, enabling them to think critically and creatively about AI solutions. This initiative is preparing them for the future.'}"
                         </p>
                     </div>
@@ -73,10 +75,10 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
 
                         {/* Author Info */}
                         <div className="text-left">
-                            <div className="text-2xl font-bold text-[#C81326]">
+                            <div className="font-intel-light text-lg font-semibold text-[#C81326]">
                                 {data?.author || 'Dr. James Wilson'}
                             </div>
-                            <div className="text-lg text-gray-600">
+                            <div className="font-intel-regular text-base text-gray-600">
                                 {data?.authorTitle || 'Director of Education, Lincoln High School'}
                             </div>
                         </div>

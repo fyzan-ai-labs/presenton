@@ -1,13 +1,14 @@
 import React from 'react';
 import * as z from "zod";
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-two-column-comparison-slide';
 export const layoutName = 'AI For Youth Two Column Comparison';
 export const layoutDescription = 'A slide with transition theme background, section heading, subsection heading, and two-column layout comparing two concepts side by side with titles, descriptions, and optional images. This is a section content slide for comparisons. Use for: Comparing options, contrasting approaches, versus comparisons, pros/cons, alternative solutions.';
 
 export const Schema = z.object({
-    title: z.string().min(3).max(50).default('AI Learning Approaches').meta({
+    title: z.string().min(3).max(50).default('Traditional ML vs Deep Learning').meta({
         description: "Main title of the slide",
     }),
     leftColumn: z.object({
@@ -18,12 +19,12 @@ export const Schema = z.object({
             description: "Key points for left column",
         }),
     }).default({
-        heading: 'Traditional Learning',
+        heading: 'Traditional Machine Learning',
         points: [
-            'Textbook-based instruction with limited interaction',
-            'One-size-fits-all curriculum pace',
-            'Minimal hands-on experience with technology',
-            'Restricted access to real-world tools'
+            'Requires manual feature engineering by experts',
+            'Works well with smaller, structured datasets',
+            'Limited ability to handle complex patterns',
+            'Simpler models with fewer parameters'
         ]
     }).meta({
         description: "Content for left column",
@@ -36,12 +37,12 @@ export const Schema = z.object({
             description: "Key points for right column",
         }),
     }).default({
-        heading: 'AI-Enhanced Learning',
+        heading: 'Deep Learning',
         points: [
-            'Interactive AI tools for personalized education',
-            'Adaptive learning paths based on student progress',
-            'Real-world AI projects and applications',
-            'Access to industry-standard development platforms'
+            'Automatically learns features from raw data',
+            'Excels with large, unstructured datasets',
+            'Handles complex patterns and representations',
+            'Multi-layer networks with millions of parameters'
         ]
     }).meta({
         description: "Content for right column",
@@ -53,8 +54,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -64,8 +66,8 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                 <div className="h-full flex flex-col p-12 lg:p-16">
                     {/* Header */}
                     <div className="mb-8">
-                        <h1 className="text-5xl lg:text-6xl font-bold text-[#C81326] leading-tight">
-                            {data?.title || 'AI Learning Approaches'}
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326] leading-tight">
+                            {data?.title || 'Traditional ML vs Deep Learning'}
                         </h1>
                         <div className="w-24 h-1 bg-[#FF5662] mt-4"></div>
                     </div>
@@ -74,8 +76,8 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                     <div className="flex-1 flex gap-8">
                         {/* Left Column */}
                         <div className="flex-1 bg-gray-50 rounded-xl p-6 border-2 border-gray-200">
-                            <h2 className="text-2xl font-bold text-gray-700 mb-6 pb-3 border-b-2 border-gray-300">
-                                {data?.leftColumn?.heading || 'Traditional Learning'}
+                            <h2 className="font-intel-light text-lg font-semibold text-gray-700 mb-6 pb-3 border-b-2 border-gray-300">
+                                {data?.leftColumn?.heading || 'Traditional Machine Learning'}
                             </h2>
                             <ul className="space-y-4">
                                 {data?.leftColumn?.points && data.leftColumn.points.length > 0 ? (
@@ -84,7 +86,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                             <div className="flex-shrink-0 w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center mt-1">
                                                 <span className="text-white text-xs font-bold">✓</span>
                                             </div>
-                                            <span className="text-base text-gray-700 leading-relaxed">
+                                            <span className="font-intel-regular text-base text-gray-700 leading-relaxed">
                                                 {point}
                                             </span>
                                         </li>
@@ -95,8 +97,8 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
 
                         {/* Right Column - Highlighted with transition theme colors */}
                         <div className="flex-1 bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-6 border-2 border-red-200 shadow-lg">
-                            <h2 className="text-2xl font-bold text-[#C81326] mb-6 pb-3 border-b-2 border-red-300">
-                                {data?.rightColumn?.heading || 'AI-Enhanced Learning'}
+                            <h2 className="font-intel-light text-lg font-semibold text-[#C81326] mb-6 pb-3 border-b-2 border-red-300">
+                                {data?.rightColumn?.heading || 'Deep Learning'}
                             </h2>
                             <ul className="space-y-4">
                                 {data?.rightColumn?.points && data.rightColumn.points.length > 0 ? (
@@ -105,7 +107,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                             <div className="flex-shrink-0 w-6 h-6 bg-[#C81326] rounded-full flex items-center justify-center mt-1">
                                                 <span className="text-white text-xs font-bold">✓</span>
                                             </div>
-                                            <span className="text-base text-gray-800 leading-relaxed font-medium">
+                                            <span className="font-intel-regular text-base text-gray-800 leading-relaxed">
                                                 {point}
                                             </span>
                                         </li>

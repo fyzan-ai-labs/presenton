@@ -1,6 +1,7 @@
 import React from 'react';
 import * as z from "zod";
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-timeline-roadmap-slide';
 export const layoutName = 'AI For Youth Timeline Roadmap';
@@ -54,8 +55,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -65,11 +67,11 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                 <div className="h-full flex flex-col p-12 lg:p-16">
                     {/* Header */}
                     <div className="mb-10">
-                        <h1 className="text-5xl font-bold text-[#C81326] leading-tight">
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326] leading-tight">
                             {data?.title || 'Program Timeline'}
                         </h1>
                         <div className="w-24 h-1 bg-[#FF5662] mt-4 mb-3"></div>
-                        <p className="text-lg text-gray-600">
+                        <p className="font-intel-regular text-base text-gray-600">
                             {data?.subtitle || 'Our journey towards empowering the next generation with AI'}
                         </p>
                     </div>
@@ -94,10 +96,10 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
 
                                         {/* Content Card */}
                                         <div className="bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-4 border-2 border-red-100 text-center h-full flex flex-col">
-                                            <h3 className="text-lg font-bold text-[#C81326] mb-2">
+                                            <h3 className="font-intel-light text-lg font-semibold text-[#C81326] mb-2">
                                                 {milestone.title}
                                             </h3>
-                                            <p className="text-sm text-gray-700 leading-relaxed">
+                                            <p className="font-intel-regular text-base text-gray-700 leading-relaxed">
                                                 {milestone.description}
                                             </p>
                                         </div>

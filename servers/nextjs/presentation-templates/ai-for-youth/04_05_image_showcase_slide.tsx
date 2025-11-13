@@ -2,6 +2,7 @@ import React from 'react';
 import * as z from "zod";
 import { ImageSchema } from '@/presentation-templates/defaultSchemes';
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-image-showcase-slide';
 export const layoutName = 'AI For Youth Image Showcase';
@@ -60,8 +61,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -71,11 +73,11 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                 <div className="h-full flex flex-col p-12 pb-20 pr-16">
                     {/* Header */}
                     <div className="mb-6">
-                        <h1 className="text-4xl font-bold text-[#C81326] leading-tight">
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326] leading-tight">
                             {data?.title || 'AI For Youth Program'}
                         </h1>
                         <div className="w-20 h-1 bg-[#FF5662] mt-3 mb-2"></div>
-                        <p className="text-base text-gray-600">
+                        <p className="font-intel-regular text-base text-gray-600">
                             {data?.subtitle || 'Empowering students through hands-on AI education'}
                         </p>
                     </div>
@@ -99,7 +101,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                     <div className="absolute bottom-0 left-0 right-0 p-3">
                                         <div className="flex items-center gap-2">
                                             <div className="w-1 h-6 bg-[#FF5662]"></div>
-                                            <h3 className="text-base font-bold text-white">
+                                            <h3 className="font-intel-light text-lg font-semibold text-white">
                                                 {item.caption}
                                             </h3>
                                         </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import * as z from "zod";
 import { ImageSchema, IconSchema } from '@/presentation-templates/defaultSchemes';
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-feature-highlight-slide';
 export const layoutName = 'AI For Youth Feature Highlight';
@@ -33,8 +34,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -76,7 +78,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                         </div>
 
                         {/* Title */}
-                        <h1 className="text-4xl lg:text-5xl font-bold text-[#C81326] leading-tight">
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326] leading-tight">
                             {data?.title || 'AI Learning Platform'}
                         </h1>
 
@@ -84,7 +86,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                         <div className="w-16 h-1 bg-[#FF5662]"></div>
 
                         {/* Description */}
-                        <p className="text-lg lg:text-xl text-gray-700 leading-relaxed">
+                        <p className="font-intel-regular text-base text-gray-700 leading-relaxed">
                             {data?.description || 'Our cutting-edge AI learning platform provides students with interactive tools and real-world projects to develop essential skills for the future. Built with the latest educational technology, it offers personalized learning paths and instant feedback.'}
                         </p>
                     </div>

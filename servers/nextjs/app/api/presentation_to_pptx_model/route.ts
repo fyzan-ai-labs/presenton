@@ -131,15 +131,31 @@ async function postProcessSlidesAttributes(
   speakerNotes: string[]
 ) {
   for (const [index, slideAttributes] of slidesAttributes.entries()) {
+    const validElements: ElementAttributes[] = [];
+    
     for (const element of slideAttributes.elements) {
       if (element.should_screenshot) {
         const screenshotPath = await screenshotElement(element, screenshotsDir);
-        element.imageSrc = screenshotPath;
-        element.should_screenshot = false;
-        element.objectFit = "cover";
-        element.element = undefined;
+        
+        // Only keep elements where screenshot succeeded
+        if (screenshotPath) {
+          element.imageSrc = screenshotPath;
+          element.should_screenshot = false;
+          element.objectFit = "cover";
+          element.element = undefined;
+          validElements.push(element);
+        } else {
+          // Skip elements with failed screenshots
+          console.warn(`Skipping element with failed screenshot: ${element.tagName}`);
+        }
+      } else {
+        // Keep non-screenshot elements
+        validElements.push(element);
       }
     }
+    
+    // Replace elements array with only valid elements
+    slideAttributes.elements = validElements;
     slideAttributes.speakerNote = speakerNotes[index];
   }
 }
@@ -155,9 +171,23 @@ async function screenshotElement(
 
   // For SVG elements, use convertSvgToPng
   if (element.tagName === "svg") {
-    const pngBuffer = await convertSvgToPng(element);
-    fs.writeFileSync(screenshotPath, pngBuffer);
-    return screenshotPath;
+    const width = Math.round(element.position?.width || 0);
+    const height = Math.round(element.position?.height || 0);
+    
+    // Skip SVGs with invalid dimensions
+    if (width <= 0 || height <= 0) {
+      return null; // Signal to skip this element
+    }
+    
+    try {
+      const pngBuffer = await convertSvgToPng(element);
+      fs.writeFileSync(screenshotPath, pngBuffer);
+      return screenshotPath;
+    } catch (error) {
+      // If SVG conversion fails, skip it gracefully
+      console.warn(`Failed to convert SVG to PNG: ${error}`);
+      return null; // Signal to skip this element
+    }
   }
 
   // Hide all elements except the target element and its ancestors
@@ -214,24 +244,88 @@ async function screenshotElement(
 }
 
 const convertSvgToPng = async (element_attibutes: ElementAttributes) => {
-  const svgHtml =
-    (await element_attibutes.element?.evaluate((el) => {
-      // Apply font color
-      const fontColor = window.getComputedStyle(el).color;
-      (el as HTMLElement).style.color = fontColor;
+  try {
+    const svgHtml =
+      (await element_attibutes.element?.evaluate((el) => {
+        // Apply font color
+        const fontColor = window.getComputedStyle(el).color;
+        (el as HTMLElement).style.color = fontColor;
 
-      return el.outerHTML;
-    })) || "";
+        return el.outerHTML;
+      })) || "";
 
-  const svgBuffer = Buffer.from(svgHtml);
-  const pngBuffer = await sharp(svgBuffer)
-    .resize(
-      Math.round(element_attibutes.position!.width!),
-      Math.round(element_attibutes.position!.height!)
-    )
-    .toFormat("png")
-    .toBuffer();
-  return pngBuffer;
+    if (!svgHtml || svgHtml.trim() === '') {
+      throw new ApiError('Empty SVG content');
+    }
+
+    const width = Math.round(element_attibutes.position!.width!);
+    const height = Math.round(element_attibutes.position!.height!);
+    
+    // Validate dimensions to prevent sharp errors
+    if (!width || !height || width <= 0 || height <= 0 || !isFinite(width) || !isFinite(height)) {
+      throw new ApiError(`Invalid SVG dimensions: ${width}x${height}`);
+    }
+
+    // Cap dimensions to reasonable limits to prevent memory issues
+    const maxDimension = 4096;
+    const cappedWidth = Math.min(width, maxDimension);
+    const cappedHeight = Math.min(height, maxDimension);
+
+    // Sanitize and fix SVG
+    let sanitizedSvg = svgHtml;
+    
+    // Ensure SVG has proper xmlns namespace
+    if (!sanitizedSvg.includes('xmlns="http://www.w3.org/2000/svg"')) {
+      sanitizedSvg = sanitizedSvg.replace(
+        /<svg/,
+        '<svg xmlns="http://www.w3.org/2000/svg"'
+      );
+    }
+    
+    // Add viewBox if missing
+    if (!sanitizedSvg.includes('viewBox')) {
+      sanitizedSvg = sanitizedSvg.replace(
+        /<svg([^>]*)>/,
+        `<svg$1 viewBox="0 0 ${cappedWidth} ${cappedHeight}">`
+      );
+    }
+    
+    // Ensure width and height attributes are set
+    if (!sanitizedSvg.includes('width=')) {
+      sanitizedSvg = sanitizedSvg.replace(
+        /<svg([^>]*)>/,
+        `<svg$1 width="${cappedWidth}"`
+      );
+    }
+    if (!sanitizedSvg.includes('height=')) {
+      sanitizedSvg = sanitizedSvg.replace(
+        /<svg([^>]*)>/,
+        `<svg$1 height="${cappedHeight}"`
+      );
+    }
+
+    const svgBuffer = Buffer.from(sanitizedSvg);
+    
+    const pngBuffer = await sharp(svgBuffer, {
+      density: 300 // Higher density for better quality
+    })
+      .resize(cappedWidth, cappedHeight, {
+        fit: 'contain',
+        background: { r: 255, g: 255, b: 255, alpha: 0 }
+      })
+      .png()
+      .toBuffer();
+    
+    return pngBuffer;
+  } catch (error: any) {
+    // Log detailed error information
+    console.error('SVG to PNG conversion failed:', {
+      error: error.message,
+      tagName: element_attibutes.tagName,
+      dimensions: element_attibutes.position
+    });
+    throw new ApiError(`SVG conversion failed: ${error.message}`);
+  }
 };
 
 async function getSlidesAttributes(

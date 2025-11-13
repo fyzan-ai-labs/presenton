@@ -1,24 +1,25 @@
 import React from 'react';
 import * as z from "zod";
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-content-text-slide';
 export const layoutName = 'AI For Youth Content Text Slide';
 export const layoutDescription = 'A slide with transition theme background, subsection title, and descriptive text. This slide comes after section description to introduce individual subsections within a section. Use for: Subsection introductions, breaking down sections into smaller topics, subsection overviews.';
 
 export const Schema = z.object({
-    sectionTitle: z.string().min(5).max(100).default("Enter Title of Current Major Section").meta({
+    sectionTitle: z.string().min(5).max(100).default("Convolutional Neural Networks").meta({
         description: "Title of the current major section",
     }),
-    subsectionTitle: z.string().min(5).max(100).default("Enter Sub-Section Title").meta({
+    subsectionTitle: z.string().min(5).max(100).default("CNN Architecture").meta({
         description: "Title of the current subsection",
     }),
     bulletPoints: z.array(z.string().min(10).max(300)).min(1).max(8).default([
-        "Fill in the information for each slide.",
-        "Create as many slides as necessary for each sub-section.",
-        "For different standard slide formats, please copy slides from the master slide deck found here.",
-        "Try using many different slide formats and double-check that you are following the formatting guidelines.",
-        "Integrate as many visual aspects as possible."
+        "Convolutional layers extract spatial features from input images using learnable filters",
+        "Pooling layers reduce spatial dimensions while preserving important features",
+        "Fully connected layers at the end perform classification based on learned features",
+        "Popular architectures include LeNet, AlexNet, VGG, ResNet, and Inception",
+        "CNNs excel at image recognition, object detection, and computer vision tasks"
     ]).meta({
         description: "List of bullet points for the content",
     }),
@@ -29,8 +30,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden font-intel-text bg-white"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden bg-white"
             >
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
@@ -40,15 +42,15 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                 <div className="px-12 py-16 pr-24 pb-20">
                     {/* Section Title */}
                     <div className="mb-8">
-                        <h1 className="text-4xl font-light text-red-600 font-intel-text leading-tight">
-                            {data?.sectionTitle || "Enter Title of Current Major Section"}
+                        <h1 className="font-intel-light text-5xl font-bold text-red-600 leading-tight">
+                            {data?.sectionTitle || "Convolutional Neural Networks"}
                         </h1>
                     </div>
 
                     {/* Subsection Title */}
                     <div className="mb-12">
-                        <h2 className="text-2xl font-light text-red-600 font-intel-text">
-                            {data?.subsectionTitle || "Enter Sub-Section Title"}
+                        <h2 className="font-intel-light text-lg font-semibold text-red-600">
+                            {data?.subsectionTitle || "CNN Architecture"}
                         </h2>
                     </div>
 
@@ -57,7 +59,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                         {data?.bulletPoints && data.bulletPoints.map((point, index) => (
                             <div key={index} className="flex items-start">
                                 <div className="w-2 h-2 bg-gray-800 rounded-full mt-3 mr-4 flex-shrink-0"></div>
-                                <p className="text-lg text-gray-800 font-intel-text leading-relaxed">
+                                <p className="font-intel-regular text-base text-gray-800 leading-relaxed">
                                     {point}
                                 </p>
                             </div>

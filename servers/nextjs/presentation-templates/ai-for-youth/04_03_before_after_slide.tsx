@@ -2,6 +2,7 @@ import React from 'react';
 import * as z from "zod";
 import { ImageSchema } from '@/presentation-templates/defaultSchemes';
 import intelLogo from './branding/intel-digital-readiness-logo.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-before-after-slide';
 export const layoutName = 'AI For Youth Before/After Comparison';
@@ -58,27 +59,28 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
-            <div className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden font-intel-text">
+            <IntelFonts />
+            <div className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video bg-white relative z-20 mx-auto overflow-hidden">
                 {/* Red Border Frame - 48px only on right and bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-12 bg-[#C81326]"></div>
                 <div className="absolute top-0 bottom-0 right-0 w-12 bg-[#C81326]"></div>
                 
                 <div className="h-full flex flex-col p-12 lg:p-16">
                     <div className="mb-8">
-                        <h1 className="text-5xl font-bold text-[#C81326]">{data?.title || 'Learning Transformation'}</h1>
+                        <h1 className="font-intel-light text-5xl font-bold text-[#C81326]">{data?.title || 'Learning Transformation'}</h1>
                         <div className="w-24 h-1 bg-[#FF5662] mt-4"></div>
                     </div>
                     <div className="flex-1 flex gap-8 items-stretch">
                         <div className="flex-1 flex flex-col">
                             <div className="bg-gray-100 px-4 py-2 rounded-t-xl border-2 border-gray-300">
-                                <span className="text-lg font-bold text-gray-600">{data?.beforeSection?.label || 'Traditional'}</span>
+                                <span className="font-intel-regular text-lg font-semibold text-gray-600">{data?.beforeSection?.label || 'Traditional'}</span>
                             </div>
                             <div className="flex-1 bg-gray-50 border-2 border-t-0 border-gray-300 rounded-b-xl overflow-hidden flex flex-col">
                                 <div className="h-64 overflow-hidden">
                                     <img src={data?.beforeSection?.image?.__image_url__ || ''} alt={data?.beforeSection?.image?.__image_prompt__ || ''} className="w-full h-full object-cover grayscale" />
                                 </div>
                                 <div className="flex-1 p-6 flex items-center">
-                                    <p className="text-lg text-gray-700 leading-relaxed">{data?.beforeSection?.description}</p>
+                                    <p className="font-intel-regular text-base text-gray-700 leading-relaxed">{data?.beforeSection?.description}</p>
                                 </div>
                             </div>
                         </div>
@@ -91,14 +93,14 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                         </div>
                         <div className="flex-1 flex flex-col">
                             <div className="bg-[#C81326] px-4 py-2 rounded-t-xl">
-                                <span className="text-lg font-bold text-white">{data?.afterSection?.label || 'AI Enhanced'}</span>
+                                <span className="font-intel-light text-lg font-semibold text-white">{data?.afterSection?.label || 'AI Enhanced'}</span>
                             </div>
                             <div className="flex-1 bg-gradient-to-br from-red-50 to-pink-50 border-2 border-t-0 border-red-200 rounded-b-xl overflow-hidden flex flex-col shadow-lg">
                                 <div className="h-64 overflow-hidden">
                                     <img src={data?.afterSection?.image?.__image_url__ || ''} alt={data?.afterSection?.image?.__image_prompt__ || ''} className="w-full h-full object-cover" />
                                 </div>
                                 <div className="flex-1 p-6 flex items-center">
-                                    <p className="text-lg text-gray-800 leading-relaxed font-medium">{data?.afterSection?.description}</p>
+                                    <p className="font-intel-regular text-base text-gray-800 leading-relaxed">{data?.afterSection?.description}</p>
                                 </div>
                             </div>
                         </div>

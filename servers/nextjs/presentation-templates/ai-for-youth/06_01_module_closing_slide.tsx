@@ -1,6 +1,7 @@
 import React from 'react';
 import * as z from "zod";
 import outroSlide from './branding/outro-slide.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-closing-slide';
 export const layoutName = 'AI For Youth Outro Slide';
@@ -15,8 +16,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden"
             >
                 {/* Full Outro Image - No Text */}
                 <img 

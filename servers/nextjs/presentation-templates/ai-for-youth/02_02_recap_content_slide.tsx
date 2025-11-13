@@ -1,6 +1,7 @@
 import React from 'react';
 import * as z from "zod";
 import activityBg from './branding/plain-bg.png';
+import IntelFonts from './branding/IntelFonts';
 
 export const layoutId = 'ai-for-youth-recap-content-slide';
 export const layoutName = 'AI For Youth Recap Content';
@@ -8,10 +9,10 @@ export const layoutDescription = 'A slide with transition theme background, sect
 
 export const Schema = z.object({
     sections: z.array(z.string().min(5).max(150)).min(1).max(6).default([
-        '1. Previous Module Section 1 Title',
-        '2. Previous Module Section 2 Title',
-        '3. Previous Module Section 3 Title',
-        '4. Previous Module Section 4 Title'
+        '1. Fundamentals of Machine Learning',
+        '2. Linear Regression and Classification',
+        '3. Decision Trees and Ensemble Methods',
+        '4. Introduction to Neural Networks'
     ]).meta({
         description: "List of previous module sections for recap",
     }),
@@ -22,8 +23,9 @@ type SchemaType = z.infer<typeof Schema>;
 const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
     return (
         <>
+            <IntelFonts />
             <div 
-                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden font-intel-text"
+                className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden"
             >
                 {/* Background Image */}
                 <img 
@@ -34,7 +36,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
 
                 {/* Recap Title - Top left as per reference */}
                 <div className="absolute top-16 left-40">
-                    <h1 className="text-6xl font-light text-white font-intel-text">
+                    <h1 className="font-intel-light text-5xl font-bold text-white">
                         Recap
                     </h1>
                 </div>
@@ -47,7 +49,7 @@ const SlideComponent = ({ data }: { data: Partial<SchemaType> }) => {
                                 key={index} 
                                 className="bg-white/90 backdrop-blur-sm border-4 border-white rounded-lg px-6 py-4 shadow-lg"
                             >
-                                <p className="text-lg font-medium text-gray-800 leading-snug font-intel-text">
+                                <p className="font-intel-regular text-base text-gray-800 leading-relaxed">
                                     {section}
                                 </p>
                             </div>
